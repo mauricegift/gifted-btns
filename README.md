@@ -36,8 +36,10 @@ The enhanced functionality provided by the `gifted-buttons` package provides the
 
 ## Compatibility
 
-- ✅ [Baileys](https://www.npmjs.com/package/baileys) 7.0.0-rc.2+
--  ✅ [Gifted-Baileys](https://www.npmjs.com/package/baileys) 2.0.0+- ✅ Node.js 20+
+-  ✅ [Gifted-Baileys](https://www.npmjs.com/package/baileys) 2.0.0+
+-  ✅ [Baileys](https://www.npmjs.com/package/baileys) 7.0.0-rc.2+
+-  ✅ Forks from [Baileys](https://www.npmjs.com/package/baileys) 7.0.0-rc.2+
+- ✅ Node.js 20+
 - ✅ All button types supported by WhatsApp
 - ✅ Private and group chats
   
