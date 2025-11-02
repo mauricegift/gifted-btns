@@ -688,8 +688,8 @@ async function sendInteractiveMessage(sock, jid, content, options = {}) {
   if (!loaded) {
     throw new InteractiveValidationError('Missing baileys internals', {
       context: 'sendInteractiveMessage.dynamicImport',
-      errors: ['generateWAMessageFromContent or normalizeMessageContent not found in installed packages: baileys / @whiskeysockets/baileys / @adiwajshing/baileys'],
-      example: { install: 'npm i baileys', requireUsage: "const { generateWAMessageFromContent } = require('baileys')" }
+      errors: ['generateWAMessageFromContent or normalizeMessageContent not found in installed packages: gifted-baileys / baileys / @whiskeysockets/baileys / @adiwajshing/baileys'],
+      example: { install: 'npm install gifted-baileys', requireUsage: "const { generateWAMessageFromContent } = require('gifted-baileys')" }
     });
   }
 
