@@ -1,9 +1,4 @@
-/**
- * Central export surface for this package.
- * Re-exports helper functions from local modules and exposes package metadata.
- */
-
-const buttons = require('./helpers/buttons');
+const buttons = require('./gift');
 const pkg = require('./package.json');
 
 const getPackageInfo = () => ({
