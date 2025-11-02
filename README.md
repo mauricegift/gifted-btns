@@ -2,13 +2,13 @@
 
 ## Installation
 ```
-bun install gifted-buttons
+bun install gifted-btns
 ```
 ```
-npm install gifted-buttons
+npm install gifted-btns
 ```
 ```
-yarn add gifted-buttons
+yarn add gifted-btns
 ```
 
 ## Problem Statement
@@ -17,7 +17,7 @@ By default, [Baileys](https://www.npmjs.com/package/baileys) cannot send interac
 
 ## Solution
 
-The enhanced functionality provided by the `gifted-buttons` package provides the missing functionality by:
+The enhanced functionality provided by this `gifted-btns` package provides the missing functionality by:
 
 1. **Detecting button messages**
 2. **Converting** [Baileys](https://www.npmjs.com/package/baileys) `interactiveButtons` format to the proper protobuf structure
@@ -47,7 +47,7 @@ The enhanced functionality provided by the `gifted-buttons` package provides the
 ## Quick Start (Most Common Case)
 
 ```javascript
-const { sendButtons } = require('gifted-buttons');
+const { sendButtons } = require('gifted-btns');
 
 await sendButtons(sock, jid, {
   title: 'Header Title',            // optional header
@@ -70,7 +70,7 @@ await sendButtons(sock, jid, {
 For full control (multiple advanced button kinds in one message) use `sendInteractiveMessage` with `interactiveButtons` directly.
 
 ```javascript
-const { sendInteractiveMessage } = require('gifted-buttons');
+const { sendInteractiveMessage } = require('gifted-btns');
 
 await sendInteractiveMessage(sock, jid, {
   text: 'Advanced native flow demo',
@@ -265,7 +265,7 @@ Resolves with the full constructed `WAMessage` object (`{ key, message, messageT
 
 #### Advanced Example: Mixed Buttons + List + Custom Node
 ```js
-const { sendInteractiveMessage } = require('baileys_helper');
+const { sendInteractiveMessage } = require('gifted-btns');
 
 await sendInteractiveMessage(sock, jid, {
   text: 'Pick or explore',
