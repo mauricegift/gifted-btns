@@ -668,7 +668,7 @@ async function sendInteractiveMessage(sock, jid, content, options = {}) {
   // Step 2: Obtain needed internal helper functions.
   let generateWAMessageFromContent, relayMessage, normalizeMessageContent, isJidGroup, generateMessageIDV2;
   // Attempt to load from installed baileys package (modern WhiskeySockets fork published as 'baileys').
-  const candidatePkgs = ['baileys', '@whiskeysockets/baileys', '@adiwajshing/baileys'];
+  const candidatePkgs = ['baileys', 'gifted-baileys', '@whiskeysockets/baileys', '@adiwajshing/baileys'];
   let loaded = false;
   for (const pkg of candidatePkgs) {
     if (loaded) break;
