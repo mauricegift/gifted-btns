@@ -1,40 +1,59 @@
-# Enhanced WhiskeySockets Interactive Buttons
+# Gifted Buttons
 
-This repository shows how to send every currently known WhatsApp interactive / native flow button type using WhiskeySockets (Baileys fork) without modifying core source. The functionality is packaged and published as the npm package `baileys_helper` which reproduces the binary node structure the official client emits so buttons render correctly for both private & group chats.
+## Installation
+```
+bun install gifted-buttons
+```
+```
+npm install gifted-buttons
+```
+```
+yarn add gifted-buttons
+```
 
 ## Problem Statement
 
-By default, WhiskeySockets cannot send interactive buttons while itsukichan can. The root cause is that WhiskeySockets lacks the required binary node wrappers (`biz`, `interactive`, `native_flow`) that WhatsApp expects for interactive messages.
+By default, [Baileys](https://www.npmjs.com/package/baileys) cannot send interactive buttons. The root cause is that [Baileys](https://www.npmjs.com/package/baileys) lacks the required binary node wrappers (`biz`, `interactive`, `native_flow`) that WhatsApp expects for interactive messages.
 
 ## Solution
 
-The enhanced functionality provided by the `baileys_helper` package provides the missing functionality by:
+The enhanced functionality provided by the `gifted-buttons` package provides the missing functionality by:
 
-1. **Detecting button messages** using the same logic as itsukichan
-2. **Converting** WhiskeySockets' `interactiveButtons` format to the proper protobuf structure
+1. **Detecting button messages**
+2. **Converting** [Baileys](https://www.npmjs.com/package/baileys) `interactiveButtons` format to the proper protobuf structure
 3. **Adding missing binary nodes** (`biz`, `interactive`, `native_flow`, `bot`) via `additionalNodes`
 4. **Automatically handling** private vs group chat requirements
 
 ## Key Features
 
-- ✅ **No modifications** to WhiskeySockets or itsukichan folders
+- ✅ **No modifications** to [Baileys](https://www.npmjs.com/package/baileys) folders
 - ✅ **Template functionality removed** as requested
 - ✅ **Automatic binary node injection** for button messages
 - ✅ **Private chat support** (adds `bot` node with `biz_bot: '1'`)
 - ✅ **Group chat support** (adds only `biz` node)
 - ✅ **Backward compatibility** (regular messages pass through unchanged)
 
+
+## Compatibility
+
+- ✅ [Baileys](https://www.npmjs.com/package/baileys) 7.0.0-rc.2+
+-  ✅ [Gifted-Baileys](https://www.npmjs.com/package/baileys) 2.0.0+- ✅ Node.js 20+
+- ✅ All button types supported by WhatsApp
+- ✅ Private and group chats
+  
+
 ## Quick Start (Most Common Case)
 
 ```javascript
-const { sendButtons } = require('baileys_helper');
+const { sendButtons } = require('gifted-buttons');
 
 await sendButtons(sock, jid, {
   title: 'Header Title',            // optional header
   text: 'Pick one option below',    // body
   footer: 'Footer text',            // optional footer
   buttons: [
-    { id: 'quick_1', text: 'Quick Reply' },       // legacy simple shape auto‑converted
+    {
+   id: 'quick_1', text: 'Quick Reply' },       // legacy simple shape auto‑converted
     {
       name: 'cta_url',
       buttonParamsJson: JSON.stringify({
@@ -49,7 +68,7 @@ await sendButtons(sock, jid, {
 For full control (multiple advanced button kinds in one message) use `sendInteractiveMessage` with `interactiveButtons` directly.
 
 ```javascript
-const { sendInteractiveMessage } = require('baileys_helper');
+const { sendInteractiveMessage } = require('gifted-buttons');
 
 await sendInteractiveMessage(sock, jid, {
   text: 'Advanced native flow demo',
@@ -201,7 +220,7 @@ async function sendInteractiveMessage(sock, jid, content, options = {})
 ```
 
 #### Parameters
-- `sock`: Active WhiskeySockets/Baileys socket (must expose `relayMessage`, `logger`, `authState` or `user`).
+- `sock`: Active [Baileys](https://www.npmjs.com/package/baileys) socket (must expose `relayMessage`, `logger`, `authState` or `user`).
 - `jid`: Destination WhatsApp JID (user or group). Auto‑detects group via `WABinary.isJidGroup`.
 - `content`: High‑level authoring object. Accepts either a regular Baileys message shape or the enhanced authoring shape:
   - `text` (string) Body text (mapped to `interactiveMessage.body.text`).
@@ -222,7 +241,7 @@ async function sendInteractiveMessage(sock, jid, content, options = {})
    ```js
    { interactiveMessage: { nativeFlowMessage: { buttons: [...] }, header?, body?, footer? } }
    ```
-2. Imports WhiskeySockets internal helpers (`generateWAMessageFromContent`, `normalizeMessageContent`, `isJidGroup`, `generateMessageIDV2`). Throws if unavailable.
+2. Imports [Baileys](https://www.npmjs.com/package/baileys) internal helpers (`generateWAMessageFromContent`, `normalizeMessageContent`, `isJidGroup`, `generateMessageIDV2`). Throws if unavailable.
 3. Builds a raw `WAMessage` bypassing normal send validation (lets unsupported interactive types through).
 4. Normalizes and determines button type via `getButtonType` then derives binary node tree with `getButtonArgs`.
 5. Injects required binary nodes:
@@ -302,19 +321,8 @@ await sendInteractiveMessage(sock, jid, {
   }
 });
 ```
-The helper will still inject binary nodes & bot node as required.
 
-
-- `helpers/buttons.js` - Enhanced with binary node support (template functionality removed)
-- `export.js` - Central export surface for the package and metadata helper
-
-## Compatibility
-
-- ✅ WhiskeySockets 7.0.0-rc.2+
-- ✅ Node.js 20+
-- ✅ All button types supported by itsukichan
-- ✅ Private and group chats
 
 ## Result
 
-You can now send all mainstream interactive button variants (quick replies, URL / copy / call CTAs, single select lists) plus experimental special flows from WhiskeySockets exactly like the official client, with automatic handling for groups vs private chats and without editing fork source.
+You can now send all mainstream interactive button variants (quick replies, URL / copy / call CTAs, single select lists) plus experimental special flows from [Baileys](https://www.npmjs.com/package/baileys) exactly like the official client, with automatic handling for groups vs private chats and without editing fork source.
