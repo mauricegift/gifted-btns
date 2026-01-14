@@ -716,12 +716,12 @@ async function sendInteractiveMessage(sock, jid, content, options = {}) {
       additionalNodes.push({ tag: 'bot', attrs: { biz_bot: '1' } });
     }
     // Useful diagnostic log (keep concise to avoid leaking full content).
-    console.log('Interactive send: ', {
+   /* console.log('Interactive send: ', {
       type: buttonType,
       nodes: additionalNodes.map(n => ({ tag: n.tag, attrs: n.attrs })),
       private: !isJidGroup(jid)
     });
-  }
+  }*/
 
   // Step 5: Relay with injected nodes.
   await relayMessage(jid, fullMsg.message, {
