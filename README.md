@@ -36,7 +36,7 @@ The enhanced functionality provided by this `gifted-btns` package provides the m
 
 ## Compatibility
 
--  ✅ [Gifted-Baileys](https://www.npmjs.com/package/baileys) 2.0.0+
+-  ✅ [Gifted-Baileys](https://www.npmjs.com/package/gifted-baileys) 2.0.0+
 -  ✅ [Baileys](https://www.npmjs.com/package/baileys) 7.0.0-rc.2+
 -  ✅ Forks from [Baileys](https://www.npmjs.com/package/baileys) 7.0.0-rc.2+
 - ✅ Node.js 20+
