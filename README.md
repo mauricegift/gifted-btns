@@ -30,7 +30,7 @@ The enhanced functionality provided by this `gifted-btns` package provides the m
 - ✅ **Template functionality removed** as requested
 - ✅ **Automatic binary node injection** for button messages
 - ✅ **Image support** (URLs, buffers, or local paths) for button messages
-- ✅ **Private chat support** (adds `bot` node with `biz_bot: '1'`)
+- ✅ **Private chat support with optional AI mode** (`bot` node with `biz_bot: '1'`) to enable advanced conversational AI flows
 - ✅ **Group chat support** (adds only `biz` node)
 - ✅ **Backward compatibility** (regular messages pass through unchanged)
 
@@ -55,6 +55,7 @@ await sendButtons(sock, jid, {
   text: 'Pick one option below',    // body
   footer: 'Footer text',            // optional footer
   image: { url: 'https://example.com/image.jpg' }, // optional image (can be url, buffer, or path)
+  aimode: true,                     // optional boolean, defaults to false. Set true to add biz_bot: '1' node for AI features in private chats.
   buttons: [
     {
    id: 'quick_1', text: 'Quick Reply' },       // legacy simple shape auto‑converted
@@ -184,7 +185,7 @@ await sendInteractiveMessage(sock, jid, {
 
 ### Binary Node Structure (What The Wrapper Injects)
 
-Private chat: adds `biz` + `interactive/native_flow` + `bot (biz_bot=1)`.
+Private chat: adds `biz` + `interactive/native_flow`. If `aimode: true` is passed, it additionally injects the `bot` node (`biz_bot: '1'`) to enable conversational AI rendering.
 
 Group chat: adds only `biz` + `interactive/native_flow`.
 
@@ -231,6 +232,7 @@ async function sendInteractiveMessage(sock, jid, content, options = {})
   - `footer` (string) Footer (mapped to `interactiveMessage.footer.text`).
   - `title` / `subtitle` (string) Optional header title (mapped to `interactiveMessage.header.title`).
   - `image` (Object) Optional header image. Can be a URL (`{ url: '...' }`), a buffer (`{ buffer: <Buffer> }`), or a local path.
+  - `aimode` (boolean) Optional flag. Defaults to `false`. Set to `true` to inject the `bot` node (`biz_bot: '1'`) which is often required to trigger conversational AI features and rendering in private chats.
   - `interactiveButtons` (Array) Array of button descriptors. Each item should be either:
     - `{ name: '<native_flow_name>', buttonParamsJson: JSON.stringify({...}) }` (already normalized), or
     - A legacy quick reply shape `{ id, text }` / `{ buttonId, buttonText: { displayText } }` which is auto‑normalized to a `quick_reply`.
