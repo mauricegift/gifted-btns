@@ -325,8 +325,12 @@ async function convertToInteractiveMessage(content, sock, generateWAMessageConte
 async function sendInteractiveMessage(sock, jid, content, options = {}) {
   if (!sock) throw new InteractiveValidationError('Socket is required', { context: 'sendInteractiveMessage' });
 
-  if (content && Array.isArray(content.interactiveButtons)) {
-    const strict = validateSendInteractiveMessagePayload(content);
+  const aimode = content?.aimode === true;
+  const safeContent = { ...content };
+  delete safeContent.aimode;
+
+  if (safeContent && Array.isArray(safeContent.interactiveButtons)) {
+    const strict = validateSendInteractiveMessagePayload(safeContent);
     if (!strict.valid) {
       throw new InteractiveValidationError('Interactive authoring payload invalid', {
         context: 'sendInteractiveMessage.validateSendInteractiveMessagePayload',
@@ -361,7 +365,7 @@ async function sendInteractiveMessage(sock, jid, content, options = {}) {
     });
   }
 
-  const convertedContent = await convertToInteractiveMessage(content, sock, generateWAMessageContent);
+  const convertedContent = await convertToInteractiveMessage(safeContent, sock, generateWAMessageContent);
 
   const { errors: contentErrors, warnings: contentWarnings, valid: contentValid } = validateInteractiveMessageContent(convertedContent);
   if (!contentValid) {
@@ -390,11 +394,12 @@ async function sendInteractiveMessage(sock, jid, content, options = {}) {
     const buttonsNode = getButtonArgs(normalizedContent);
     const isPrivate = !isJidGroup(jid);
     additionalNodes.push(buttonsNode);
-    if (isPrivate) additionalNodes.push({ tag: 'bot', attrs: { biz_bot: '1' } });
+    if (isPrivate && aimode) additionalNodes.push({ tag: 'bot', attrs: { biz_bot: '1' } });
     console.log('Interactive send:', {
       type: buttonType,
       nodes: additionalNodes.map(n => ({ tag: n.tag, attrs: n.attrs })),
-      private: isPrivate
+      private: isPrivate,
+      aimode
     });
   }
 
@@ -421,7 +426,7 @@ async function sendInteractiveMessage(sock, jid, content, options = {}) {
 async function sendInteractiveButtonsBasic(sock, jid, data = {}, options = {}) {
   if (!sock) throw new InteractiveValidationError('Socket is required', { context: 'sendButtons' });
 
-  const { text = '', footer = '', title, subtitle, buttons = [], image } = data;
+  const { text = '', footer = '', title, subtitle, buttons = [], image, aimode = false } = data;
   const strict = validateSendButtonsPayload({ text, buttons, title, subtitle, footer });
   if (!strict.valid) {
     throw new InteractiveValidationError('Buttons payload invalid', {
@@ -447,6 +452,7 @@ async function sendInteractiveButtonsBasic(sock, jid, data = {}, options = {}) {
   if (title) payload.title = title;
   if (subtitle) payload.subtitle = subtitle;
   if (image) payload.image = image;
+  if (aimode !== undefined) payload.aimode = aimode;
 
   return sendInteractiveMessage(sock, jid, payload, options);
 }
