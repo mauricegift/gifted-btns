@@ -1,4 +1,11 @@
-# Gifted Buttons
+<div align="center">
+  <h1>Gifted-Buttons</h1>
+  <p>This is a plugin to make baileys more interactive(send buttons)</p>
+  
+  [![npm version](https://img.shields.io/npm/v/gifted-btns.svg)](https://www.npmjs.com/package/gifted-btns)
+  [![npm downloads](https://img.shields.io/npm/dm/gifted-btns.svg)](https://www.npmjs.com/package/gifted-btns)
+  [![License](https://img.shields.io/npm/l/gifted-btns.svg)](https://github.com/mauricegift)
+</div>
 
 ## Installation
 ```
