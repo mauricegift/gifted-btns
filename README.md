@@ -29,6 +29,7 @@ The enhanced functionality provided by this `gifted-btns` package provides the m
 - ✅ **No modifications** to [Baileys](https://www.npmjs.com/package/baileys) folders
 - ✅ **Template functionality removed** as requested
 - ✅ **Automatic binary node injection** for button messages
+- ✅ **Image support** (URLs, buffers, or local paths) for button messages
 - ✅ **Private chat support** (adds `bot` node with `biz_bot: '1'`)
 - ✅ **Group chat support** (adds only `biz` node)
 - ✅ **Backward compatibility** (regular messages pass through unchanged)
@@ -53,6 +54,7 @@ await sendButtons(sock, jid, {
   title: 'Header Title',            // optional header
   text: 'Pick one option below',    // body
   footer: 'Footer text',            // optional footer
+  image: { url: 'https://example.com/image.jpg' }, // optional image (can be url, buffer, or path)
   buttons: [
     {
    id: 'quick_1', text: 'Quick Reply' },       // legacy simple shape auto‑converted
@@ -228,6 +230,7 @@ async function sendInteractiveMessage(sock, jid, content, options = {})
   - `text` (string) Body text (mapped to `interactiveMessage.body.text`).
   - `footer` (string) Footer (mapped to `interactiveMessage.footer.text`).
   - `title` / `subtitle` (string) Optional header title (mapped to `interactiveMessage.header.title`).
+  - `image` (Object) Optional header image. Can be a URL (`{ url: '...' }`), a buffer (`{ buffer: <Buffer> }`), or a local path.
   - `interactiveButtons` (Array) Array of button descriptors. Each item should be either:
     - `{ name: '<native_flow_name>', buttonParamsJson: JSON.stringify({...}) }` (already normalized), or
     - A legacy quick reply shape `{ id, text }` / `{ buttonId, buttonText: { displayText } }` which is auto‑normalized to a `quick_reply`.
