@@ -124,14 +124,15 @@ Below are the most common & observed `name` values for `nativeFlowMessage.button
 
 Not all special names are guaranteed to render outside official / business clients; unsupported ones are simply ignored by WhatsApp. Core stable ones for bots are: `quick_reply`, `single_select`, `cta_url`, `cta_copy`, `cta_call`.
 
-### Example: URL, Copy & Call Together
+### Example: URL, Copy, Call & Email Together
 ```javascript
 await sendInteractiveMessage(sock, jid, {
   text: 'Contact actions',
   interactiveButtons: [
     { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Docs', url: 'https://example.com' }) },
     { name: 'cta_copy', buttonParamsJson: JSON.stringify({ display_text: 'Copy Code', copy_code: 'ABC-123' }) },
-    { name: 'cta_call', buttonParamsJson: JSON.stringify({ display_text: 'Call Support', phone_number: '+1234567890' }) }
+    { name: 'cta_call', buttonParamsJson: JSON.stringify({ display_text: 'Call Support', phone_number: '+1234567890' }) },
+    { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Email Us', url: 'mailto:support@example.com?subject=Need%20Help' }) } // Using cta_url for email
   ]
 });
 ```
@@ -151,7 +152,7 @@ await sendInteractiveMessage(sock, jid, {
 ### Example: Location Request (Experimental)
 ```javascript
 await sendInteractiveMessage(sock, jid, {
-  text: 'Please share your location',
+  text: 'Please share your location for delivery:',
   interactiveButtons: [
     { name: 'send_location', buttonParamsJson: JSON.stringify({ display_text: 'Share Location' }) }
   ]
@@ -163,16 +164,29 @@ await sendInteractiveMessage(sock, jid, {
 await sendInteractiveMessage(sock, jid, {
   text: 'Choose one item',
   interactiveButtons: [
-    { name: 'single_select', buttonParamsJson: JSON.stringify({
-        title: 'Menu',
-        sections: [{
-          title: 'Main',
-          rows: [
-            { id: 'it_1', title: 'First', description: 'First choice' },
-            { id: 'it_2', title: 'Second', description: 'Second choice' }
-          ]
-        }]
-    }) }
+    // Single select picker (list inside a button)
+    {
+      name: 'single_select',
+      buttonParamsJson: JSON.stringify({
+        title: 'Pick One',
+        sections: [
+          {
+            title: 'Choices',
+            rows: [
+              { header: 'H', title: 'Hello', description: 'Says hi', id: 'opt_hello' },
+              { header: 'B', title: 'Bye', description: 'Says bye', id: 'opt_bye' }
+            ]
+          },
+          {
+            title: 'Other Options',
+            rows: [
+              { header: 'T', title: 'Testing', description: 'Just a test', id: 'opt_test' },
+              { header: 'C', title: 'Cancel', description: 'Nevermind', id: 'opt_cancel' }
+            ]
+          }
+        ]
+      })
+    }
   ]
 });
 ```
