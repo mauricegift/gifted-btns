@@ -4,8 +4,23 @@
   
   [![npm version](https://img.shields.io/npm/v/gifted-btns.svg)](https://www.npmjs.com/package/gifted-btns)
   [![npm downloads](https://img.shields.io/npm/dm/gifted-btns.svg)](https://www.npmjs.com/package/gifted-btns)
-  [![License](https://img.shields.io/npm/l/gifted-btns.svg)](https://github.com/mauricegift)
+  [![License](https://img.shields.io/npm/l/gifted-btns.svg)](https://github.com/mauricegift/gifted-btns)
 </div>
+
+## What's new in v1.0.3
+
+- The project has been **open sourced**: the full, unencrypted source is now public at https://github.com/mauricegift/gifted-btns
+- Supports both **CommonJS** (`require`) and **ESM** (`import`)
+
+```js
+// CommonJS
+const { sendButtons } = require('gifted-btns');
+
+// ESM
+import { sendButtons } from 'gifted-btns';
+```
+
+Repository: https://github.com/mauricegift/gifted-btns
 
 ## Installation
 ```

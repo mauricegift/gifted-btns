@@ -2,7 +2,7 @@
   "name": "gifted-btns",
   "version": "1.0.3",
   "description": "This is a plugin to make baileys more interactive(send buttons)",
-  "homepage": "https://api.giftedtech.co.ke",
+  "homepage": "https://github.com/mauricegift/gifted-btns",
   "keywords": [
     "baileys",
     "gifted-baileys"
@@ -10,7 +10,7 @@
   "license": "ISC",
   "author": "GiftedTech",
   "type": "commonjs",
-  "main": "gifted.js",
+  "main": "./gifted.js",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mauricegift/gifted-btns.git"
@@ -21,9 +21,19 @@
   "files": [
     "gift.js",
     "gifted.js",
+    "gifted.mjs",
     "README.md"
   ],
   "engines": {
     "node": ">=18"
+  },
+  "module": "./gifted.mjs",
+  "exports": {
+    ".": {
+      "import": "./gifted.mjs",
+      "require": "./gifted.js",
+      "default": "./gifted.js"
+    },
+    "./package.json": "./package.json"
   }
 }
