@@ -33,6 +33,8 @@ npm install gifted-btns
 yarn add gifted-btns
 ```
 
+Works in both CommonJS (`require`) and ESM (`import`) projects.
+
 ## Problem Statement
 
 By default, [Baileys](https://www.npmjs.com/package/baileys) cannot send interactive buttons. The root cause is that [Baileys](https://www.npmjs.com/package/baileys) lacks the required binary node wrappers (`biz`, `interactive`, `native_flow`) that WhatsApp expects for interactive messages.
@@ -70,7 +72,10 @@ The enhanced functionality provided by this `gifted-btns` package provides the m
 ## Quick Start (Most Common Case)
 
 ```javascript
+// CommonJS
 const { sendButtons } = require('gifted-btns');
+// ESM
+// import { sendButtons } from 'gifted-btns';
 
 await sendButtons(sock, jid, {
   title: 'Header Title',            // optional header
@@ -95,7 +100,10 @@ await sendButtons(sock, jid, {
 For full control (multiple advanced button kinds in one message) use `sendInteractiveMessage` with `interactiveButtons` directly.
 
 ```javascript
+// CommonJS
 const { sendInteractiveMessage } = require('gifted-btns');
+// ESM
+// import { sendInteractiveMessage } from 'gifted-btns';
 
 await sendInteractiveMessage(sock, jid, {
   text: 'Advanced native flow demo',
@@ -306,7 +314,10 @@ Resolves with the full constructed `WAMessage` object (`{ key, message, messageT
 
 #### Advanced Example: Mixed Buttons + List + Custom Node
 ```js
+// CommonJS
 const { sendInteractiveMessage } = require('gifted-btns');
+// ESM
+// import { sendInteractiveMessage } from 'gifted-btns';
 
 await sendInteractiveMessage(sock, jid, {
   text: 'Pick or explore',
