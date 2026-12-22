@@ -7,7 +7,7 @@
     "baileys",
     "gifted-baileys"
   ],
-  "license": "ISC",
+  "license": "MIT",
   "author": "GiftedTech",
   "type": "commonjs",
   "main": "./gifted.js",
@@ -22,7 +22,8 @@
     "gift.js",
     "gifted.js",
     "gifted.mjs",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "engines": {
     "node": ">=18"

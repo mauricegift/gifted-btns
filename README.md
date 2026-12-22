@@ -380,3 +380,7 @@ await sendInteractiveMessage(sock, jid, {
 ## Result
 
 You can now send all mainstream interactive button variants (quick replies, URL / copy / call CTAs, single select lists) plus experimental special flows from [Baileys](https://www.npmjs.com/package/baileys) exactly like the official client, with automatic handling for groups vs private chats and without editing fork source.
+
+## License
+
+[MIT](LICENSE) © GiftedTech
